@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>0.6316 to 5.1578 in One Parameter Step: the 'Warning' Tier Is Already Over the Limit — Offline Preview</title>
+<style>
+:root{--blue:#2563EB;--slate:#0F172A;--muted:#64748B;--line:#E2E8F0;--bg:#F8FAFC;--ok:#059669;--warn:#D97706;--crit:#DC2626}
+*{box-sizing:border-box}body{margin:0;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--slate);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 20px 60px}header{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+h1{font-size:26px;line-height:1.3;margin:8px 0 6px}h2{font-size:18px;margin:26px 0 12px}.sub{color:var(--muted);font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 9px;border-radius:99px;background:#EFF6FF;color:var(--blue);margin-right:6px}
+.chip.dark{background:#E2E8F0;color:var(--slate)}.grid{display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:0 1px 3px rgba(15,23,42,.04)}
+label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:12px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+input,select{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:14px;background:#fff;color:var(--slate)}
+input:focus,select:focus{outline:2px solid #BFDBFE;border-color:var(--blue)}.row{display:flex;gap:8px}.row>*{flex:1}
+button{cursor:pointer;font:inherit;font-weight:600;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--slate);padding:9px 14px}
+button:hover{border-color:var(--blue);color:var(--blue)}button.primary{background:var(--blue);color:#fff;border-color:var(--blue)}button.primary:hover{background:#1D4ED8;color:#fff}
+.btnbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.result{font-size:30px;font-weight:700;letter-spacing:-.02em;margin:2px 0 2px}.unit{color:var(--muted);font-size:13px}
+.status{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:3px 10px;border-radius:99px}
+.status.safe{background:#ECFDF5;color:var(--ok)}.status.warning{background:#FFFBEB;color:var(--warn)}.status.critical{background:#FEF2F2;color:var(--crit)}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);background:#F8FAFC}td.mono,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:12px;height:170px;padding:10px 0;border-bottom:1px solid var(--line)}.bar{flex:1;background:linear-gradient(180deg,#60A5FA,#2563EB);border-radius:6px 6px 0 0;min-height:4px;position:relative}
+.bar.hl{background:linear-gradient(180deg,#FCD34D,#D97706)}.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--muted)}
+.xlab{display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--muted);text-align:center}.xlab>*{flex:1;word-break:break-word}
+footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.small{font-size:12px;color:var(--muted)}a{color:var(--blue)}@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header>
+<span class="chip">Construction &amp; Civil</span><span class="chip dark">CO-04</span><span class="chip dark">trend</span>
+<h1>0.6316 to 5.1578 in One Parameter Step: the 'Warning' Tier Is Already Over the Limit</h1>
+<div class="sub">Four reproducible parameter sets, one governing ratio, zero real early-warning buffer.</div>
+<div class="sub" style="margin-top:6px">Offline interactive preview · single file, zero CDN · 2 real calculators inlined</div>
+</header>
+<h2>Chart data · bar (—)</h2><div class="card"><div class="bars">
+<div class="bar" style="height:17px"><span>0.6316</span></div>
+<div class="bar" style="height:60px"><span>2.2105</span></div>
+<div class="bar" style="height:107px"><span>3.9473</span></div>
+<div class="bar hl" style="height:140px"><span>5.1578</span></div>
+</div><div class="xlab">
+<div>safe 安全区</div>
+<div>warning 临界区</div>
+<div>critical 超限区</div>
+<div>越界 BLOCK 边界</div>
+</div></div>
+<h2>Interactive calculator</h2>
+<div class="grid">
+<div class="card"><label>Calculator</label><select id="calcSel"></select><div id="fields"></div>
+<label>Preset (sample_cases)</label><select id="caseSel"></select>
+<div class="btnbar"><button class="primary" id="runBtn">Run calculation</button><button id="resetBtn">Reset defaults</button></div>
+<p class="small" style="margin-top:14px">Switch parameters above — results recompute instantly. All logic is the exact <code>implementation.js_code</code> from SuperCalculator, inlined into this file.</p></div>
+<div class="card"><div class="sub">PRIMARY OUTPUT</div><div class="result" id="mainOut">—</div><div class="unit" id="mainUnit"></div>
+<div style="margin-top:10px"><span class="status safe" id="statusBadge">safe</span> <span class="small" id="calcId"></span></div>
+<h2 style="margin-top:22px">All outputs</h2><table><thead><tr><th>Output</th><th>Value</th><th>Unit</th></tr></thead><tbody id="outBody"></tbody></table>
+<h2 style="margin-top:22px">Audit steps</h2><table><thead><tr><th>#</th><th>Formula</th><th>Substituted</th><th>Value</th><th>Unit</th></tr></thead><tbody id="stepBody"></tbody></table></div>
+</div>
+<footer><div>MIT © TRANSCEND DATA LLC · <a href="https://www.supercalculator.top/insights/co-04-threshold-governing-ratio-elevator-hoistway-3831" target="_blank" rel="noopener">https://www.supercalculator.top/insights/co-04-threshold-governing-ratio-elevator-hoistway-3831</a></div>
+<a id="pdfBtn" href="https://www.supercalculator.top/calc/e11-elevator_safety-05-005--co-3831" target="_blank" rel="noopener"><button class="primary">前往 SuperCalculator 导出带审计链 PDF 报告 →</button></a></footer>
+</div><script>
+const SCHEMAS = {"e11-elevator_safety-05-005--co-3831":{"id":"CO-3831","title":"Shaft Civil Works & Pit Headroom — Embedded Steel Plate / Ring Beam Spacing (m) Calculator","url":"https://www.supercalculator.top/calc/e11-elevator_safety-05-005--co-3831","inputs":[{"key":"s_beam","type":"number","def":3,"unit":"m","units":["m","mm","ft"],"min":0.5,"max":12,"step":0.1,"options":null},{"key":"h_wall","type":"number","def":0.24,"unit":"m","units":["m","mm"],"min":0.09,"max":1,"step":0.01,"options":null},{"key":"a_plate","type":"number","def":300,"unit":"mm","units":["mm","m"],"min":50,"max":2000,"step":10,"options":null},{"key":"b_plate","type":"number","def":300,"unit":"mm","units":["mm","m"],"min":50,"max":2000,"step":10,"options":null},{"key":"t_plate","type":"number","def":10,"unit":"mm","units":["mm","m"],"min":4,"max":40,"step":1,"options":null},{"key":"f_c","type":"number","def":1.5,"unit":"MPa","units":["MPa","kPa","Pa"],"min":0.5,"max":15,"step":0.1,"options":null},{"key":"N_load","type":"number","def":50,"unit":"kN","units":["kN","N","tf"],"min":0,"max":500,"step":1,"options":null},{"key":"f_y","type":"number","def":210,"unit":"MPa","units":["MPa","kPa"],"min":100,"max":500,"step":10,"options":null},{"key":"d_anchor","type":"number","def":12,"unit":"mm","units":["mm","m"],"min":6,"max":32,"step":1,"options":null},{"key":"n_anchor","type":"number","def":4,"unit":"empty","units":["empty"],"min":1,"max":12,"step":1,"options":null},{"key":"phi","type":"number","def":0.85,"unit":"empty","units":["empty"],"min":0.3,"max":1,"step":0.01,"options":null},{"key":"mu1","type":"number","def":1,"unit":"empty","units":["empty"],"min":0.6,"max":1.5,"step":0.05,"options":null},{"key":"mu2","type":"number","def":1,"unit":"empty","units":["empty"],"min":0.6,"max":1,"step":0.05,"options":null},{"key":"beta_allow","type":"number","def":24,"unit":"empty","units":["empty"],"min":12,"max":30,"step":1,"options":null}],"outputs":[{"key":"beta_actual","unit":"—","primary":false},{"key":"beta_limit","unit":"—","primary":false},{"key":"beta_ratio","unit":"—","primary":false},{"key":"A_plate","unit":"mm²","primary":false},{"key":"N_capacity","unit":"kN","primary":false},{"key":"N_ratio","unit":"—","primary":false},{"key":"A_s","unit":"mm²","primary":false},{"key":"N_anchor","unit":"kN","primary":false},{"key":"anchor_ratio","unit":"—","primary":false},{"key":"s_max","unit":"m","primary":false},{"key":"governing_ratio","unit":"—","primary":true}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"s_beam":3,"h_wall":0.24,"a_plate":300,"b_plate":300,"t_plate":10,"f_c":1.5,"N_load":50,"f_y":210,"d_anchor":12,"n_anchor":4,"phi":0.85,"mu1":1,"mu2":1,"beta_allow":24},"units":{"s_beam":"m","h_wall":"m","a_plate":"mm","b_plate":"mm","t_plate":"mm","f_c":"MPa","N_load":"kN","f_y":"MPa","d_anchor":"mm","n_anchor":"empty","phi":"empty","mu1":"empty","mu2":"empty","beta_allow":"empty"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"s_beam":3,"h_wall":0.24,"a_plate":300,"b_plate":300,"t_plate":10,"f_c":1.5,"N_load":85,"f_y":210,"d_anchor":12,"n_anchor":4,"phi":0.85,"mu1":1,"mu2":1,"beta_allow":24},"units":{"s_beam":"m","h_wall":"m","a_plate":"mm","b_plate":"mm","t_plate":"mm","f_c":"MPa","N_load":"kN","f_y":"MPa","d_anchor":"mm","n_anchor":"empty","phi":"empty","mu1":"empty","mu2":"empty","beta_allow":"empty"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"s_beam":6.5,"h_wall":0.24,"a_plate":300,"b_plate":300,"t_plate":10,"f_c":1.5,"N_load":60,"f_y":210,"d_anchor":12,"n_anchor":4,"phi":0.85,"mu1":1,"mu2":1,"beta_allow":24},"units":{"s_beam":"m","h_wall":"m","a_plate":"mm","b_plate":"mm","t_plate":"mm","f_c":"MPa","N_load":"kN","f_y":"MPa","d_anchor":"mm","n_anchor":"empty","phi":"empty","mu1":"empty","mu2":"empty","beta_allow":"empty"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"s_beam":9.84,"h_wall":240,"a_plate":300,"b_plate":300,"t_plate":10,"f_c":1500,"N_load":50000,"f_y":210,"d_anchor":12,"n_anchor":4,"phi":0.85,"mu1":1,"mu2":1,"beta_allow":24},"units":{"s_beam":"ft","h_wall":"mm","a_plate":"mm","b_plate":"mm","t_plate":"mm","f_c":"kPa","N_load":"N","f_y":"MPa","d_anchor":"mm","n_anchor":"empty","phi":"empty","mu1":"empty","mu2":"empty","beta_allow":"empty"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"s_beam":2.8,"h_wall":0.24,"a_plate":300,"b_plate":300,"t_plate":10,"f_c":1.5,"N_load":40,"f_y":210,"d_anchor":12,"n_anchor":4,"phi":0.85,"mu1":1,"mu2":1,"beta_allow":24},"units":{"s_beam":"m","h_wall":"m","a_plate":"mm","b_plate":"mm","t_plate":"mm","f_c":"MPa","N_load":"kN","f_y":"MPa","d_anchor":"mm","n_anchor":"empty","phi":"empty","mu1":"empty","mu2":"empty","beta_allow":"empty"}}]},"co-04-015--co-1254":{"id":"CO-1254","title":"Self-Supporting Wall · Block Strength Verification Calculator","url":"https://www.supercalculator.top/calc/co-04-015--co-1254","inputs":[{"key":"wall_thickness","type":"number","def":240,"unit":"mm","units":["mm","cm","m","in"],"min":50,"max":3000,"step":1,"options":null},{"key":"effective_height","type":"number","def":3000,"unit":"mm","units":["mm","cm","m","in","ft"],"min":100,"max":30000,"step":10,"options":null},{"key":"wall_length","type":"number","def":4000,"unit":"mm","units":["mm","cm","m","in","ft"],"min":200,"max":60000,"step":10,"options":null},{"key":"eccentricity","type":"number","def":0,"unit":"mm","units":["mm","cm","m","in"],"min":0,"max":600,"step":1,"options":null},{"key":"axial_force","type":"number","def":60,"unit":"kN","units":["kN","N","tf","lbf","kip"],"min":0,"max":100000,"step":1,"options":null},{"key":"masonry_strength","type":"number","def":1.83,"unit":"MPa","units":["MPa","N/mm2","kPa","psi","ksi"],"min":0.05,"max":60,"step":0.01,"options":null},{"key":"mortar_grade","type":"select","def":"M5","unit":"empty","units":[],"options":["M10","M7.5","M5","M2.5","M1","M0.4"]},{"key":"opening_ratio","type":"number","def":0,"unit":"empty","units":[],"min":0,"max":0.75,"step":0.01,"options":null},{"key":"allowable_ratio_beta","type":"number","def":26,"unit":"empty","units":[],"min":6,"max":40,"step":1,"options":null}],"outputs":[{"key":"axial_capacity_kN","unit":"kN","primary":true},{"key":"load_ratio","unit":"empty","primary":false},{"key":"slenderness_ratio","unit":"empty","primary":false},{"key":"allowable_slenderness_ratio","unit":"empty","primary":false},{"key":"slenderness_utilization","unit":"empty","primary":false},{"key":"stability_coefficient","unit":"empty","primary":false},{"key":"stability_coefficient_0","unit":"empty","primary":false},{"key":"area_mm2","unit":"mm²","primary":false},{"key":"capacity_margin","unit":"empty","primary":false},{"key":"mu1","unit":"empty","primary":false},{"key":"mu2","unit":"empty","primary":false},{"key":"eccentricity_ratio","unit":"empty","primary":false},{"key":"status_code","unit":"empty","primary":false}],"cases":[{"case_id":"case-01-standard","name":"Standard Operating Condition","inputs":{"wall_thickness":240,"effective_height":3000,"wall_length":4000,"eccentricity":0,"axial_force":60,"masonry_strength":1.83,"mortar_grade":"M5","opening_ratio":0,"allowable_ratio_beta":26},"units":{"wall_thickness":"mm","effective_height":"mm","wall_length":"mm","eccentricity":"mm","axial_force":"kN","masonry_strength":"MPa"}},{"case_id":"case-02-high-load","name":"High-Load Boundary Condition","inputs":{"wall_thickness":240,"effective_height":3000,"wall_length":4000,"eccentricity":0,"axial_force":1250,"masonry_strength":1.83,"mortar_grade":"M5","opening_ratio":0,"allowable_ratio_beta":26},"units":{"wall_thickness":"mm","effective_height":"mm","wall_length":"mm","eccentricity":"mm","axial_force":"kN","masonry_strength":"MPa"}},{"case_id":"case-03-critical-alert","name":"Over-Limit Critical Alert","inputs":{"wall_thickness":240,"effective_height":3000,"wall_length":4000,"eccentricity":0,"axial_force":1600,"masonry_strength":1.83,"mortar_grade":"M5","opening_ratio":0,"allowable_ratio_beta":26},"units":{"wall_thickness":"mm","effective_height":"mm","wall_length":"mm","eccentricity":"mm","axial_force":"kN","masonry_strength":"MPa"}},{"case_id":"case-04-imperial-units","name":"Imperial / Mixed Units Condition","inputs":{"wall_thickness":9.5,"effective_height":120,"wall_length":160,"eccentricity":0,"axial_force":30,"masonry_strength":265,"mortar_grade":"M5","opening_ratio":0,"allowable_ratio_beta":26},"units":{"wall_thickness":"in","effective_height":"in","wall_length":"in","eccentricity":"in","axial_force":"kip","masonry_strength":"psi"}},{"case_id":"case-05-precision-check","name":"Precision Margin Verification","inputs":{"wall_thickness":120,"effective_height":3600,"wall_length":4000,"eccentricity":0,"axial_force":300,"masonry_strength":1.83,"mortar_grade":"M5","opening_ratio":0,"allowable_ratio_beta":26},"units":{"wall_thickness":"mm","effective_height":"mm","wall_length":"mm","eccentricity":"mm","axial_force":"kN","masonry_strength":"MPa"}}]}};
+const CALCS = {};
+CALCS["e11-elevator_safety-05-005--co-3831"] = (function () {
+function calculate(inputs, units) {
+  const inp = inputs || {};
+  const u = units || {};
+  const num = (v, d) => (typeof v === 'number' && isFinite(v)) ? v : d;
+  const get = (k, d) => num(inp[k], d);
+  const uf = (k, table, def) => {
+    const un = u[k] || def;
+    const f = table[un];
+    return (typeof f === 'number' && isFinite(f) && f > 0) ? f : table[def];
+  };
+  const rnd = (v, n) => {
+    if (!isFinite(v)) return 0;
+    const p = Math.pow(10, n);
+    return Math.round(v * p) / p;
+  };
+
+  const F_S = { m: 1, mm: 0.001, ft: 0.3048 };
+  const F_H = { m: 1, mm: 0.001 };
+  const F_MM = { mm: 1, m: 1000 };
+  const F_FC = { MPa: 1e6, kPa: 1e3, Pa: 1 };
+  const F_N = { kN: 1e3, N: 1, tf: 9806.65 };
+  const F_FY = { MPa: 1e6, kPa: 1e3 };
+  const F_D = { mm: 1, m: 1000 };
+
+  const s_m = get('s_beam', 3.0) * uf('s_beam', F_S, 'm');
+  const h_m = get('h_wall', 0.24) * uf('h_wall', F_H, 'm');
+  const a_mm = get('a_plate', 300) * uf('a_plate', F_MM, 'mm');
+  const b_mm = get('b_plate', 300) * uf('b_plate', F_MM, 'mm');
+  const t_mm = get('t_plate', 10) * uf('t_plate', F_MM, 'mm');
+  const fc_MPa = get('f_c', 1.5) * uf('f_c', F_FC, 'MPa') / 1e6;
+  const N_kN = get('N_load', 50) * uf('N_load', F_N, 'kN') / 1e3;
+  const fy_MPa = get('f_y', 210) * uf('f_y', F_FY, 'MPa') / 1e6;
+  const d_mm = get('d_anchor', 12) * uf('d_anchor', F_D, 'mm');
+  const n_anchor = get('n_anchor', 4);
+  const phi = get('phi', 0.85);
+  const mu1 = get('mu1', 1.0);
+  const mu2 = get('mu2', 1.0);
+  const beta_allow = get('beta_allow', 24);
+
+  const steps = [];
+  let sn = 1;
+  const push = (key, formula, substituted, value, unit) => {
+    steps.push({ step_no: sn++, key: key, formula: formula, substituted: substituted, value: value, unit: unit });
+  };
+
+  push('s_beam', 's = s_in × k_unit', s_m.toFixed(4) + ' m', s_m, 'm');
+  push('h_wall', 'h = h_in × k_unit', h_m.toFixed(4) + ' m', h_m, 'm');
+  push('A_plate', 'A = a × b', a_mm.toFixed(1) + ' × ' + b_mm.toFixed(1), a_mm * b_mm, 'mm²');
+
+  const beta_actual = h_m > 0 ? s_m / h_m : 0;
+  push('beta_actual', 'β = s / h', s_m.toFixed(3) + ' / ' + h_m.toFixed(3), beta_actual, '—');
+
+  const beta_limit = mu1 * mu2 * beta_allow;
+  push('beta_limit', '[β] = μ1·μ2·[β0]', mu1 + ' × ' + mu2 + ' × ' + beta_allow, beta_limit, '—');
+
+  const beta_ratio = beta_limit > 0 ? beta_actual / beta_limit : 0;
+  push('beta_ratio', 'r_β = β / [β]', beta_actual.toFixed(3) + ' / ' + beta_limit.toFixed(3), beta_ratio, '—');
+
+  const A_plate = a_mm * b_mm;
+  const N_cap_kN = phi * fc_MPa * A_plate / 1000;
+  push('N_capacity', 'N_R = φ·f·A / 1000', phi + ' × ' + fc_MPa.toFixed(3) + ' × ' + A_plate.toFixed(0) + ' / 1000', N_cap_kN, 'kN');
+
+  const N_ratio = N_cap_kN > 0 ? N_kN / N_cap_kN : 0;
+  push('N_ratio', 'r_N = N / N_R', N_kN.toFixed(2) + ' / ' + N_cap_kN.toFixed(2), N_ratio, '—');
+
+  const A_s = n_anchor * Math.PI * d_mm * d_mm / 4;
+  push('A_s', 'A_s = n·π·d² / 4', n_anchor + ' × π × ' + d_mm.toFixed(1) + '² / 4', A_s, 'mm²');
+
+  const N_anchor_kN = A_s * fy_MPa / 1000;
+  push('N_anchor', 'N_a = A_s·f_y / 1000', A_s.toFixed(1) + ' × ' + fy_MPa.toFixed(1) + ' / 1000', N_anchor_kN, 'kN');
+
+  const anchor_ratio = N_anchor_kN > 0 ? N_kN / N_anchor_kN : 0;
+  push('anchor_ratio', 'r_a = N / N_a', N_kN.toFixed(2) + ' / ' + N_anchor_kN.toFixed(2), anchor_ratio, '—');
+
+  const s_max = beta_limit * h_m;
+  push('s_max', 's_max = [β]·h', beta_limit.toFixed(3) + ' × ' + h_m.toFixed(3), s_max, 'm');
+
+  const governing = Math.max(beta_ratio, N_ratio, anchor_ratio);
+  push('governing_ratio', 'r = max(r_β, r_N, r_a)', 'max(' + beta_ratio.toFixed(3) + ', ' + N_ratio.toFixed(3) + ', ' + anchor_ratio.toFixed(3) + ')', governing, '—');
+
+  let status = 'safe';
+  let idx = 0;
+  if (governing > 1.0) { status = 'critical'; idx = 2; }
+  else if (governing > 0.85) { status = 'warning'; idx = 1; }
+
+  return {
+    outputs: {
+      beta_actual: rnd(beta_actual, 3),
+      beta_limit: rnd(beta_limit, 3),
+      beta_ratio: rnd(beta_ratio, 4),
+      A_plate: rnd(A_plate, 1),
+      N_capacity: rnd(N_cap_kN, 3),
+      N_ratio: rnd(N_ratio, 4),
+      A_s: rnd(A_s, 2),
+      N_anchor: rnd(N_anchor_kN, 3),
+      anchor_ratio: rnd(anchor_ratio, 4),
+      s_max: rnd(s_max, 3),
+      governing_ratio: rnd(governing, 4)
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+return { calculate };
+})();
+
+CALCS["co-04-015--co-1254"] = (function () {
+function calculate(inputs, units) {
+  const inp = (inputs && typeof inputs === 'object') ? inputs : {};
+  const u = (units && typeof units === 'object') ? units : {};
+
+  const num = (v, d) => {
+    if (v === undefined || v === null || v === '') return d;
+    const n = typeof v === 'number' ? v : parseFloat(v);
+    return Number.isFinite(n) ? n : d;
+  };
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const LEN = { mm: 1, cm: 10, m: 1000, in: 25.4, ft: 304.8 };
+  const FOR = { kN: 1, N: 0.001, tf: 9.80665, lbf: 0.004448222, kip: 4.448222 };
+  const STR = { MPa: 1, 'N/mm2': 1, kPa: 0.001, psi: 0.006894757, ksi: 6.894757 };
+  const fac = (tbl, key) => {
+    const k = u[key];
+    if (k === undefined || k === null) return 1;
+    const s = String(k).trim();
+    return has(tbl, s) ? tbl[s] : 1;
+  };
+  const r = (x, n) => {
+    const p = Math.pow(10, n === undefined ? 6 : n);
+    return Math.round(x * p) / p;
+  };
+  const fx = (x, n) => {
+    const d = (n === undefined) ? 3 : n;
+    const p = Math.pow(10, d);
+    return (Math.round(x * p) / p).toFixed(d);
+  };
+
+  const hRaw = num(inp.wall_thickness, 240) * fac(LEN, 'wall_thickness');
+  const H0Raw = num(inp.effective_height, 3000) * fac(LEN, 'effective_height');
+  const LRaw = num(inp.wall_length, 4000) * fac(LEN, 'wall_length');
+  const eRaw = num(inp.eccentricity, 0) * fac(LEN, 'eccentricity');
+  const NRaw = num(inp.axial_force, 60) * fac(FOR, 'axial_force');
+  const fRaw = num(inp.masonry_strength, 1.83) * fac(STR, 'masonry_strength');
+
+  const h = Math.min(Math.max(hRaw, 50), 3000);
+  const H0 = Math.min(Math.max(H0Raw, 100), 30000);
+  const Lw = Math.min(Math.max(LRaw, 200), 60000);
+  const e = Math.max(eRaw, 0);
+  const Nd = Math.max(NRaw, 0);
+  const f = Math.min(Math.max(fRaw, 0.05), 60);
+  const openRatio = Math.min(Math.max(num(inp.opening_ratio, 0), 0), 0.75);
+  const betaBase = Math.min(Math.max(num(inp.allowable_ratio_beta, 26), 6), 40);
+
+  const mortarIn = inp.mortar_grade;
+  const mortar = (typeof mortarIn === 'string' && mortarIn.length > 0) ? mortarIn : 'M5';
+  const ALPHA = { 'M10': 0.0015, 'M7.5': 0.0015, 'M5': 0.0015, 'M2.5': 0.002, 'M1': 0.003, 'M0.4': 0.0045 };
+  const alpha = has(ALPHA, mortar) ? ALPHA[mortar] : 0.0015;
+
+  const A = h * Lw;
+  const beta = H0 / h;
+
+  let mu1 = 1.2;
+  if (h >= 240) { mu1 = 1.2; } else if (h <= 90) { mu1 = 1.5; } else { mu1 = 1.2 + 0.3 * (240 - h) / 150; }
+
+  const mu2 = Math.max(1 - 0.4 * openRatio, 0.7);
+  const betaAllowEff = mu1 * mu2 * betaBase;
+
+  const phi0 = 1 / (1 + alpha * beta * beta);
+  const root = Math.sqrt(Math.max((1 / phi0 - 1) / 12, 0));
+  const eRatio = e / h;
+  const phi = 1 / (1 + 12 * Math.pow(eRatio + root, 2));
+
+  const Nu = Math.max(phi * f * A / 1000, 1e-9);
+  const loadRatio = Nd / Nu;
+  const betaUtil = beta / betaAllowEff;
+  const margin = Nd > 1e-9 ? Nu / Nd - 1 : 999;
+
+  let idx = 0;
+  if (loadRatio > 1.0 || betaUtil > 1.0 || eRatio > 0.30) { idx = 2; } else if (loadRatio > 0.85 || betaUtil > 0.90) { idx = 1; }
+  const status = ['safe', 'warning', 'critical'][idx];
+
+  const steps = [
+    { step_no: 1, key: 'unit_normalization', formula: 'x_SI = x_input × k_unit', substituted: 'h=' + fx(hRaw, 1) + 'mm; H0=' + fx(H0Raw, 1) + 'mm; L=' + fx(LRaw, 1) + 'mm; f=' + fx(fRaw, 3) + 'MPa; N=' + fx(NRaw, 3) + 'kN', value: r(h, 3), unit: 'mm' },
+    { step_no: 2, key: 'section_area', formula: 'A = h × L', substituted: fx(h, 1) + ' × ' + fx(Lw, 1), value: r(A, 3), unit: 'mm²' },
+    { step_no: 3, key: 'slenderness_ratio', formula: 'β = H0 / h', substituted: fx(H0, 1) + ' / ' + fx(h, 1), value: r(beta, 6), unit: '-' },
+    { step_no: 4, key: 'allowable_slenderness', formula: '[β]eff = μ1 × μ2 × [β]', substituted: fx(mu1, 3) + ' × ' + fx(mu2, 3) + ' × ' + fx(betaBase, 1), value: r(betaAllowEff, 6), unit: '-' },
+    { step_no: 5, key: 'stability_coefficient', formula: 'φ0 = 1/(1+αβ²); φ = 1/(1+12[e/h+√((1/φ0-1)/12)]²)', substituted: 'α=' + fx(alpha, 4) + '; β=' + fx(beta, 3) + '; e/h=' + fx(eRatio, 4), value: r(phi, 6), unit: '-' },
+    { step_no: 6, key: 'axial_capacity', formula: 'Nu = φ·f·A/1000', substituted: fx(phi, 4) + ' × ' + fx(f, 3) + ' × ' + fx(A, 1) + ' / 1000', value: r(Nu, 3), unit: 'kN' },
+    { step_no: 7, key: 'load_ratio', formula: 'η = N / Nu', substituted: fx(Nd, 3) + ' / ' + fx(Nu, 3), value: r(loadRatio, 6), unit: '-' }
+  ];
+
+  return {
+    outputs: {
+      axial_capacity_kN: r(Nu, 3),
+      load_ratio: r(loadRatio, 6),
+      slenderness_ratio: r(beta, 6),
+      allowable_slenderness_ratio: r(betaAllowEff, 6),
+      slenderness_utilization: r(betaUtil, 6),
+      stability_coefficient: r(phi, 6),
+      stability_coefficient_0: r(phi0, 6),
+      area_mm2: r(A, 3),
+      capacity_margin: r(margin, 6),
+      mu1: r(mu1, 4),
+      mu2: r(mu2, 4),
+      eccentricity_ratio: r(eRatio, 6),
+      status_code: idx
+    },
+    steps: steps,
+    status: status,
+    triggered_threshold_index: idx
+  };
+}
+return { calculate };
+})();
+
+const $ = id => document.getElementById(id);
+const sel = $('calcSel'), fields = $('fields'), caseSel = $('caseSel');
+function num(v){ if(typeof v === 'number') return Number.isFinite(v) ? (Math.round(v*1e6)/1e6).toString() : String(v); return v === null || v === undefined ? '-' : String(v); }
+Object.keys(SCHEMAS).forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = SCHEMAS[s].id + ' · ' + SCHEMAS[s].title; sel.appendChild(o); });
+function buildFields(slug){
+  const sc = SCHEMAS[slug]; fields.innerHTML = '';
+  sc.inputs.forEach(i => {
+    const lab = document.createElement('label'); lab.textContent = i.key + (i.unit ? ' (' + i.unit + ')' : ''); fields.appendChild(lab);
+    const row = document.createElement('div'); row.className = 'row';
+    let inp;
+    if (i.options && i.options.length){ inp = document.createElement('select'); i.options.forEach(v => { const o=document.createElement('option'); o.value=v; o.textContent=String(v); inp.appendChild(o); }); }
+    else { inp = document.createElement('input'); inp.type='number'; if(i.min!==undefined) inp.min=i.min; if(i.max!==undefined) inp.max=i.max; inp.step = i.step || 'any'; }
+    inp.id = 'f_' + i.key; inp.dataset.key = i.key; inp.value = i.def === undefined || i.def === null ? '' : i.def;
+    inp.addEventListener('input', run); inp.addEventListener('change', run);
+    row.appendChild(inp);
+    if (i.units && i.units.length > 1){ const u = document.createElement('select'); u.id='u_'+i.key; u.dataset.unit=i.key; i.units.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;u.appendChild(o);}); u.value=i.unit; u.addEventListener('change',run); row.appendChild(u); }
+    fields.appendChild(row);
+  });
+  caseSel.innerHTML = '';
+  const none = document.createElement('option'); none.value=''; none.textContent='— manual —'; caseSel.appendChild(none);
+  sc.cases.forEach((c,idx)=>{ const o=document.createElement('option'); o.value=String(idx); o.textContent=c.case_id+' · '+c.name; caseSel.appendChild(o); });
+}
+function collect(slug){
+  const sc = SCHEMAS[slug], inputs={}, units={};
+  sc.inputs.forEach(i=>{
+    const el = document.getElementById('f_'+i.key); let v = el ? el.value : i.def;
+    if (!(i.options && i.options.length) && v !== '') v = Number(v);
+    inputs[i.key] = v;
+    const u = document.getElementById('u_'+i.key); if(u) units[i.key]=u.value; else if(i.unit) units[i.key]=i.unit;
+  });
+  return {inputs, units};
+}
+function run(){
+  const slug = sel.value, sc = SCHEMAS[slug], fn = CALCS[slug];
+  if(!fn || !fn.calculate) return;
+  const {inputs, units} = collect(slug);
+  let r;
+  try { r = fn.calculate(inputs, units); } catch(e){ $('mainOut').textContent='error'; $('mainUnit').textContent=String(e.message||e); return; }
+  const outs = (r && r.outputs) || {};
+  const primary = sc.outputs.find(o=>o.primary) || sc.outputs[0];
+  const pk = primary ? primary.key : Object.keys(outs)[0];
+  $('mainOut').textContent = num(outs[pk]);
+  $('mainUnit').textContent = (primary && primary.unit) || '';
+  const badge = $('statusBadge'); badge.textContent = r.status || '-'; badge.className = 'status ' + (['safe','warning','critical'].includes(r.status) ? r.status : 'safe');
+  $('calcId').textContent = sc.id + ' · triggered_threshold_index=' + (r.triggered_threshold_index === undefined ? '-' : r.triggered_threshold_index);
+  const ob = $('outBody'); ob.innerHTML='';
+  Object.keys(outs).forEach(k=>{ const o=sc.outputs.find(x=>x.key===k); const tr=document.createElement('tr'); tr.innerHTML='<td class="mono">'+k+'</td><td class="mono">'+num(outs[k])+'</td><td>'+((o&&o.unit)||'')+'</td>'; ob.appendChild(tr); });
+  const sb = $('stepBody'); sb.innerHTML='';
+  ((r && r.steps) || []).forEach(s=>{ const tr=document.createElement('tr'); tr.innerHTML='<td>'+s.step_no+'</td><td class="mono">'+num(s.formula)+'</td><td class="mono">'+num(s.substituted)+'</td><td class="mono">'+num(s.value)+'</td><td>'+num(s.unit)+'</td>'; sb.appendChild(tr); });
+}
+sel.addEventListener('change', ()=>{ buildFields(sel.value); $('pdfBtn').href = SCHEMAS[sel.value].url; run(); });
+caseSel.addEventListener('change', ()=>{
+  const idx = caseSel.value; if(idx==='') return;
+  const c = SCHEMAS[sel.value].cases[Number(idx)];
+  Object.entries(c.inputs||{}).forEach(([k,v])=>{ const el=document.getElementById('f_'+k); if(el) el.value=v; });
+  Object.entries(c.units||{}).forEach(([k,v])=>{ const el=document.getElementById('u_'+k); if(el) el.value=v; });
+  run();
+});
+$('runBtn').addEventListener('click', run);
+$('resetBtn').addEventListener('click', ()=>{ buildFields(sel.value); run(); });
+buildFields(sel.value); run();
+
+</script></body></html>

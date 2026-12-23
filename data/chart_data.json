@@ -1,0 +1,21 @@
+{
+  "article_id": "TRD-00861",
+  "article_key": "co-04-threshold-governing-ratio-elevator-hoistway-3831",
+  "title_en": "0.6316 to 5.1578 in One Parameter Step: the 'Warning' Tier Is Already Over the Limit",
+  "source_report": "https://www.supercalculator.top/insights/co-04-threshold-governing-ratio-elevator-hoistway-3831",
+  "chart_type": "bar",
+  "unit": "—",
+  "labels": [
+    "safe 安全区",
+    "warning 临界区",
+    "critical 超限区",
+    "越界 BLOCK 边界"
+  ],
+  "values": [
+    0.6316,
+    2.2105,
+    3.9473,
+    5.1578
+  ],
+  "highlight_index": 3
+}

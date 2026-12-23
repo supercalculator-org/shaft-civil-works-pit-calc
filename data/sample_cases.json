@@ -1,0 +1,975 @@
+{
+  "article_id": "TRD-00861",
+  "article_key": "co-04-threshold-governing-ratio-elevator-hoistway-3831",
+  "content_type": "data_trend_report",
+  "domain": "CO",
+  "sub_category": "CO-04",
+  "report_url": "https://www.supercalculator.top/insights/co-04-threshold-governing-ratio-elevator-hoistway-3831",
+  "calculators": [
+    {
+      "id": "CO-3831",
+      "slug": "e11-elevator_safety-05-005--co-3831",
+      "url": "https://www.supercalculator.top/calc/e11-elevator_safety-05-005--co-3831",
+      "standard_ref": "EXT11-GB50310",
+      "title_en": "Shaft Civil Works & Pit Headroom — Embedded Steel Plate / Ring Beam Spacing (m) Calculator",
+      "title_zh": "井道土建与顶层底坑 · 预埋钢板 · 圈梁间距 m 计算器",
+      "source_file": "src/e11-elevator_safety-05-005--co-3831.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "s_beam",
+            "type": "number",
+            "default_value": 3,
+            "min": 0.5,
+            "max": 12,
+            "step": 0.1,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "mm",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "mm": 0.001,
+              "ft": 0.3048
+            }
+          },
+          {
+            "key": "h_wall",
+            "type": "number",
+            "default_value": 0.24,
+            "min": 0.09,
+            "max": 1,
+            "step": 0.01,
+            "default_unit": "m",
+            "allowed_units": [
+              "m",
+              "mm"
+            ],
+            "unit_factors_to_si": {
+              "m": 1,
+              "mm": 0.001
+            }
+          },
+          {
+            "key": "a_plate",
+            "type": "number",
+            "default_value": 300,
+            "min": 50,
+            "max": 2000,
+            "step": 10,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "m"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "m": 1000
+            }
+          },
+          {
+            "key": "b_plate",
+            "type": "number",
+            "default_value": 300,
+            "min": 50,
+            "max": 2000,
+            "step": 10,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "m"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "m": 1000
+            }
+          },
+          {
+            "key": "t_plate",
+            "type": "number",
+            "default_value": 10,
+            "min": 4,
+            "max": 40,
+            "step": 1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "m"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "m": 1000
+            }
+          },
+          {
+            "key": "f_c",
+            "type": "number",
+            "default_value": 1.5,
+            "min": 0.5,
+            "max": 15,
+            "step": 0.1,
+            "default_unit": "MPa",
+            "allowed_units": [
+              "MPa",
+              "kPa",
+              "Pa"
+            ],
+            "unit_factors_to_si": {
+              "MPa": 1000000,
+              "kPa": 1000,
+              "Pa": 1
+            }
+          },
+          {
+            "key": "N_load",
+            "type": "number",
+            "default_value": 50,
+            "min": 0,
+            "max": 500,
+            "step": 1,
+            "default_unit": "kN",
+            "allowed_units": [
+              "kN",
+              "N",
+              "tf"
+            ],
+            "unit_factors_to_si": {
+              "kN": 1000,
+              "N": 1,
+              "tf": 9806.65
+            }
+          },
+          {
+            "key": "f_y",
+            "type": "number",
+            "default_value": 210,
+            "min": 100,
+            "max": 500,
+            "step": 10,
+            "default_unit": "MPa",
+            "allowed_units": [
+              "MPa",
+              "kPa"
+            ],
+            "unit_factors_to_si": {
+              "MPa": 1000000,
+              "kPa": 1000
+            }
+          },
+          {
+            "key": "d_anchor",
+            "type": "number",
+            "default_value": 12,
+            "min": 6,
+            "max": 32,
+            "step": 1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "m"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "m": 1000
+            }
+          },
+          {
+            "key": "n_anchor",
+            "type": "number",
+            "default_value": 4,
+            "min": 1,
+            "max": 12,
+            "step": 1,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "phi",
+            "type": "number",
+            "default_value": 0.85,
+            "min": 0.3,
+            "max": 1,
+            "step": 0.01,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "mu1",
+            "type": "number",
+            "default_value": 1,
+            "min": 0.6,
+            "max": 1.5,
+            "step": 0.05,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "mu2",
+            "type": "number",
+            "default_value": 1,
+            "min": 0.6,
+            "max": 1,
+            "step": 0.05,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          },
+          {
+            "key": "beta_allow",
+            "type": "number",
+            "default_value": 24,
+            "min": 12,
+            "max": 30,
+            "step": 1,
+            "default_unit": "empty",
+            "allowed_units": [
+              "empty"
+            ],
+            "unit_factors_to_si": {
+              "empty": 1
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "key": "beta_actual",
+            "unit": "—",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "beta_limit",
+            "unit": "—",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "beta_ratio",
+            "unit": "—",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "A_plate",
+            "unit": "mm²",
+            "precision": 1,
+            "is_primary": false
+          },
+          {
+            "key": "N_capacity",
+            "unit": "kN",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "N_ratio",
+            "unit": "—",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "A_s",
+            "unit": "mm²",
+            "precision": 2,
+            "is_primary": false
+          },
+          {
+            "key": "N_anchor",
+            "unit": "kN",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "anchor_ratio",
+            "unit": "—",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "s_max",
+            "unit": "m",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "governing_ratio",
+            "unit": "—",
+            "precision": 4,
+            "is_primary": true
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "s_beam": 3,
+            "h_wall": 0.24,
+            "a_plate": 300,
+            "b_plate": 300,
+            "t_plate": 10,
+            "f_c": 1.5,
+            "N_load": 50,
+            "f_y": 210,
+            "d_anchor": 12,
+            "n_anchor": 4,
+            "phi": 0.85,
+            "mu1": 1,
+            "mu2": 1,
+            "beta_allow": 24
+          },
+          "units": {
+            "s_beam": "m",
+            "h_wall": "m",
+            "a_plate": "mm",
+            "b_plate": "mm",
+            "t_plate": "mm",
+            "f_c": "MPa",
+            "N_load": "kN",
+            "f_y": "MPa",
+            "d_anchor": "mm",
+            "n_anchor": "empty",
+            "phi": "empty",
+            "mu1": "empty",
+            "mu2": "empty",
+            "beta_allow": "empty"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "s_beam": 3,
+            "h_wall": 0.24,
+            "a_plate": 300,
+            "b_plate": 300,
+            "t_plate": 10,
+            "f_c": 1.5,
+            "N_load": 85,
+            "f_y": 210,
+            "d_anchor": 12,
+            "n_anchor": 4,
+            "phi": 0.85,
+            "mu1": 1,
+            "mu2": 1,
+            "beta_allow": 24
+          },
+          "units": {
+            "s_beam": "m",
+            "h_wall": "m",
+            "a_plate": "mm",
+            "b_plate": "mm",
+            "t_plate": "mm",
+            "f_c": "MPa",
+            "N_load": "kN",
+            "f_y": "MPa",
+            "d_anchor": "mm",
+            "n_anchor": "empty",
+            "phi": "empty",
+            "mu1": "empty",
+            "mu2": "empty",
+            "beta_allow": "empty"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "s_beam": 6.5,
+            "h_wall": 0.24,
+            "a_plate": 300,
+            "b_plate": 300,
+            "t_plate": 10,
+            "f_c": 1.5,
+            "N_load": 60,
+            "f_y": 210,
+            "d_anchor": 12,
+            "n_anchor": 4,
+            "phi": 0.85,
+            "mu1": 1,
+            "mu2": 1,
+            "beta_allow": 24
+          },
+          "units": {
+            "s_beam": "m",
+            "h_wall": "m",
+            "a_plate": "mm",
+            "b_plate": "mm",
+            "t_plate": "mm",
+            "f_c": "MPa",
+            "N_load": "kN",
+            "f_y": "MPa",
+            "d_anchor": "mm",
+            "n_anchor": "empty",
+            "phi": "empty",
+            "mu1": "empty",
+            "mu2": "empty",
+            "beta_allow": "empty"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "s_beam": 9.84,
+            "h_wall": 240,
+            "a_plate": 300,
+            "b_plate": 300,
+            "t_plate": 10,
+            "f_c": 1500,
+            "N_load": 50000,
+            "f_y": 210,
+            "d_anchor": 12,
+            "n_anchor": 4,
+            "phi": 0.85,
+            "mu1": 1,
+            "mu2": 1,
+            "beta_allow": 24
+          },
+          "units": {
+            "s_beam": "ft",
+            "h_wall": "mm",
+            "a_plate": "mm",
+            "b_plate": "mm",
+            "t_plate": "mm",
+            "f_c": "kPa",
+            "N_load": "N",
+            "f_y": "MPa",
+            "d_anchor": "mm",
+            "n_anchor": "empty",
+            "phi": "empty",
+            "mu1": "empty",
+            "mu2": "empty",
+            "beta_allow": "empty"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "s_beam": 2.8,
+            "h_wall": 0.24,
+            "a_plate": 300,
+            "b_plate": 300,
+            "t_plate": 10,
+            "f_c": 1.5,
+            "N_load": 40,
+            "f_y": 210,
+            "d_anchor": 12,
+            "n_anchor": 4,
+            "phi": 0.85,
+            "mu1": 1,
+            "mu2": 1,
+            "beta_allow": 24
+          },
+          "units": {
+            "s_beam": "m",
+            "h_wall": "m",
+            "a_plate": "mm",
+            "b_plate": "mm",
+            "t_plate": "mm",
+            "f_c": "MPa",
+            "N_load": "kN",
+            "f_y": "MPa",
+            "d_anchor": "mm",
+            "n_anchor": "empty",
+            "phi": "empty",
+            "mu1": "empty",
+            "mu2": "empty",
+            "beta_allow": "empty"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    },
+    {
+      "id": "CO-1254",
+      "slug": "co-04-015--co-1254",
+      "url": "https://www.supercalculator.top/calc/co-04-015--co-1254",
+      "standard_ref": "REF-CO-04",
+      "title_en": "Self-Supporting Wall · Block Strength Verification Calculator",
+      "title_zh": "自承重墙 · 砌块强度校核计算器",
+      "source_file": "src/co-04-015--co-1254.js",
+      "schema_definition": {
+        "inputs": [
+          {
+            "key": "wall_thickness",
+            "type": "number",
+            "default_value": 240,
+            "min": 50,
+            "max": 3000,
+            "step": 1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "cm": 10,
+              "m": 1000,
+              "in": 25.4
+            }
+          },
+          {
+            "key": "effective_height",
+            "type": "number",
+            "default_value": 3000,
+            "min": 100,
+            "max": 30000,
+            "step": 10,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "cm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "cm": 10,
+              "m": 1000,
+              "in": 25.4,
+              "ft": 304.8
+            }
+          },
+          {
+            "key": "wall_length",
+            "type": "number",
+            "default_value": 4000,
+            "min": 200,
+            "max": 60000,
+            "step": 10,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "cm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "cm": 10,
+              "m": 1000,
+              "in": 25.4,
+              "ft": 304.8
+            }
+          },
+          {
+            "key": "eccentricity",
+            "type": "number",
+            "default_value": 0,
+            "min": 0,
+            "max": 600,
+            "step": 1,
+            "default_unit": "mm",
+            "allowed_units": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "unit_factors_to_si": {
+              "mm": 1,
+              "cm": 10,
+              "m": 1000,
+              "in": 25.4
+            }
+          },
+          {
+            "key": "axial_force",
+            "type": "number",
+            "default_value": 60,
+            "min": 0,
+            "max": 100000,
+            "step": 1,
+            "default_unit": "kN",
+            "allowed_units": [
+              "kN",
+              "N",
+              "tf",
+              "lbf",
+              "kip"
+            ],
+            "unit_factors_to_si": {
+              "kN": 1,
+              "N": 0.001,
+              "tf": 9.80665,
+              "lbf": 0.004448222,
+              "kip": 4.448222
+            }
+          },
+          {
+            "key": "masonry_strength",
+            "type": "number",
+            "default_value": 1.83,
+            "min": 0.05,
+            "max": 60,
+            "step": 0.01,
+            "default_unit": "MPa",
+            "allowed_units": [
+              "MPa",
+              "N/mm2",
+              "kPa",
+              "psi",
+              "ksi"
+            ],
+            "unit_factors_to_si": {
+              "MPa": 1,
+              "N/mm2": 1,
+              "kPa": 0.001,
+              "psi": 0.006894757,
+              "ksi": 6.894757
+            }
+          },
+          {
+            "key": "mortar_grade",
+            "type": "select",
+            "default_value": "M5",
+            "default_unit": "empty",
+            "allowed_units": [],
+            "unit_factors_to_si": {},
+            "options": [
+              {
+                "value": "M10",
+                "label_zh": "M10 水泥砂浆",
+                "label_en": "M10 Cement Mortar"
+              },
+              {
+                "value": "M7.5",
+                "label_zh": "M7.5 水泥砂浆",
+                "label_en": "M7.5 Cement Mortar"
+              },
+              {
+                "value": "M5",
+                "label_zh": "M5 混合砂浆",
+                "label_en": "M5 Mixed Mortar"
+              },
+              {
+                "value": "M2.5",
+                "label_zh": "M2.5 混合砂浆",
+                "label_en": "M2.5 Mixed Mortar"
+              },
+              {
+                "value": "M1",
+                "label_zh": "M1 石灰砂浆",
+                "label_en": "M1 Lime Mortar"
+              },
+              {
+                "value": "M0.4",
+                "label_zh": "M0.4 石灰砂浆",
+                "label_en": "M0.4 Lime Mortar"
+              }
+            ]
+          },
+          {
+            "key": "opening_ratio",
+            "type": "number",
+            "default_value": 0,
+            "min": 0,
+            "max": 0.75,
+            "step": 0.01,
+            "default_unit": "empty",
+            "allowed_units": [],
+            "unit_factors_to_si": {}
+          },
+          {
+            "key": "allowable_ratio_beta",
+            "type": "number",
+            "default_value": 26,
+            "min": 6,
+            "max": 40,
+            "step": 1,
+            "default_unit": "empty",
+            "allowed_units": [],
+            "unit_factors_to_si": {}
+          }
+        ],
+        "outputs": [
+          {
+            "key": "axial_capacity_kN",
+            "unit": "kN",
+            "precision": 3,
+            "is_primary": true
+          },
+          {
+            "key": "load_ratio",
+            "unit": "empty",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "slenderness_ratio",
+            "unit": "empty",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "allowable_slenderness_ratio",
+            "unit": "empty",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "slenderness_utilization",
+            "unit": "empty",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "stability_coefficient",
+            "unit": "empty",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "stability_coefficient_0",
+            "unit": "empty",
+            "precision": 4,
+            "is_primary": false
+          },
+          {
+            "key": "area_mm2",
+            "unit": "mm²",
+            "precision": 1,
+            "is_primary": false
+          },
+          {
+            "key": "capacity_margin",
+            "unit": "empty",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "mu1",
+            "unit": "empty",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "mu2",
+            "unit": "empty",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "eccentricity_ratio",
+            "unit": "empty",
+            "precision": 3,
+            "is_primary": false
+          },
+          {
+            "key": "status_code",
+            "unit": "empty",
+            "precision": 0,
+            "is_primary": false
+          }
+        ],
+        "supports_goal_seek": true
+      },
+      "sample_cases": [
+        {
+          "case_id": "case-01-standard",
+          "name_zh": "标准常规工况",
+          "name_zh_tw": "標準常規工況",
+          "name_en": "Standard Operating Condition",
+          "name_ja": "標準運転条件",
+          "name_fr": "Condition de service standard",
+          "name_es": "Condición operativa estándar",
+          "inputs": {
+            "wall_thickness": 240,
+            "effective_height": 3000,
+            "wall_length": 4000,
+            "eccentricity": 0,
+            "axial_force": 60,
+            "masonry_strength": 1.83,
+            "mortar_grade": "M5",
+            "opening_ratio": 0,
+            "allowable_ratio_beta": 26
+          },
+          "units": {
+            "wall_thickness": "mm",
+            "effective_height": "mm",
+            "wall_length": "mm",
+            "eccentricity": "mm",
+            "axial_force": "kN",
+            "masonry_strength": "MPa"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-02-high-load",
+          "name_zh": "高负荷临界工况",
+          "name_zh_tw": "高負荷臨界工況",
+          "name_en": "High-Load Boundary Condition",
+          "name_ja": "高負荷・境界条件",
+          "name_fr": "Condition limite de charge élevée",
+          "name_es": "Condición límite de alta carga",
+          "inputs": {
+            "wall_thickness": 240,
+            "effective_height": 3000,
+            "wall_length": 4000,
+            "eccentricity": 0,
+            "axial_force": 1250,
+            "masonry_strength": 1.83,
+            "mortar_grade": "M5",
+            "opening_ratio": 0,
+            "allowable_ratio_beta": 26
+          },
+          "units": {
+            "wall_thickness": "mm",
+            "effective_height": "mm",
+            "wall_length": "mm",
+            "eccentricity": "mm",
+            "axial_force": "kN",
+            "masonry_strength": "MPa"
+          },
+          "expected_status": "warning"
+        },
+        {
+          "case_id": "case-03-critical-alert",
+          "name_zh": "超限告警工况",
+          "name_zh_tw": "超限告警工況",
+          "name_en": "Over-Limit Critical Alert",
+          "name_ja": "許容超過・警告条件",
+          "name_fr": "Alerte critique de dépassement",
+          "name_es": "Alerta crítica por exceso",
+          "inputs": {
+            "wall_thickness": 240,
+            "effective_height": 3000,
+            "wall_length": 4000,
+            "eccentricity": 0,
+            "axial_force": 1600,
+            "masonry_strength": 1.83,
+            "mortar_grade": "M5",
+            "opening_ratio": 0,
+            "allowable_ratio_beta": 26
+          },
+          "units": {
+            "wall_thickness": "mm",
+            "effective_height": "mm",
+            "wall_length": "mm",
+            "eccentricity": "mm",
+            "axial_force": "kN",
+            "masonry_strength": "MPa"
+          },
+          "expected_status": "critical"
+        },
+        {
+          "case_id": "case-04-imperial-units",
+          "name_zh": "英制/混合单位换算工况",
+          "name_zh_tw": "英制/混合單位換算工況",
+          "name_en": "Imperial / Mixed Units Condition",
+          "name_ja": "ヤードポンド・混合単位条件",
+          "name_fr": "Condition unités impériales / mixtes",
+          "name_es": "Condición unidades imperiales / mixtas",
+          "inputs": {
+            "wall_thickness": 9.5,
+            "effective_height": 120,
+            "wall_length": 160,
+            "eccentricity": 0,
+            "axial_force": 30,
+            "masonry_strength": 265,
+            "mortar_grade": "M5",
+            "opening_ratio": 0,
+            "allowable_ratio_beta": 26
+          },
+          "units": {
+            "wall_thickness": "in",
+            "effective_height": "in",
+            "wall_length": "in",
+            "eccentricity": "in",
+            "axial_force": "kip",
+            "masonry_strength": "psi"
+          },
+          "expected_status": "safe"
+        },
+        {
+          "case_id": "case-05-precision-check",
+          "name_zh": "精密裕度校核工况",
+          "name_zh_tw": "精密裕度校核工況",
+          "name_en": "Precision Margin Verification",
+          "name_ja": "精密マージン検証条件",
+          "name_fr": "Vérification de marge de précision",
+          "name_es": "Verificación de margen de precisión",
+          "inputs": {
+            "wall_thickness": 120,
+            "effective_height": 3600,
+            "wall_length": 4000,
+            "eccentricity": 0,
+            "axial_force": 300,
+            "masonry_strength": 1.83,
+            "mortar_grade": "M5",
+            "opening_ratio": 0,
+            "allowable_ratio_beta": 26
+          },
+          "units": {
+            "wall_thickness": "mm",
+            "effective_height": "mm",
+            "wall_length": "mm",
+            "eccentricity": "mm",
+            "axial_force": "kN",
+            "masonry_strength": "MPa"
+          },
+          "expected_status": "safe"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "0-6316-to-5-1578-in-one-parameter-step-the-warning-tier-is-already-over-limit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "description": "0.6316 to 5.1578 in One Parameter Step: the 'Warning' Tier Is Already Over the Limit — reproducible calculators & Insights report",
+  "license": "MIT",
+  "author": "TRANSCEND DATA LLC",
+  "scripts": {
+    "run": "node src/run_all.js",
+    "test": "node src/run_all.js"
+  },
+  "keywords": [
+    "Construction & Civil",
+    "CO-04",
+    "trend",
+    "calculator",
+    "insights",
+    "open-data"
+  ]
+}

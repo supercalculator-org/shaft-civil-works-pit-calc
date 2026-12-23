@@ -1,0 +1,497 @@
+{
+  "$schema_note": "SuperCalculator stateless MCP config example. Endpoint and API key are placeholders — fill before use.",
+  "mcpServers": {
+    "supercalculator": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@supercalculator/mcp-server@latest"
+      ],
+      "env": {
+        "SUPERCALC_DOMAIN": "www.supercalculator.top",
+        "SUPERCALC_GATEWAY": "rapidapi",
+        "SUPERCALC_API_KEY": "<GET_FROM_RAPIDAPI_OR_SMITHERY>"
+      }
+    }
+  },
+  "stateless_http_endpoint": "https://REPLACE-WITH-YOUR-MCP-ENDPOINT/mcp",
+  "endpoint_is_placeholder": true,
+  "transport": "stateless-json-rpc",
+  "zero_retention": true,
+  "article": {
+    "id": "TRD-00861",
+    "key": "co-04-threshold-governing-ratio-elevator-hoistway-3831",
+    "kind": "trend",
+    "domain": "CO",
+    "sub_category": "CO-04",
+    "report_url": "https://www.supercalculator.top/insights/co-04-threshold-governing-ratio-elevator-hoistway-3831"
+  },
+  "response_fields": [
+    "result",
+    "scientific_basis",
+    "audit_summary",
+    "audit_trail",
+    "report_url",
+    "citation",
+    "warnings",
+    "quota_remaining"
+  ],
+  "tools": [
+    {
+      "name": "calc_co_3831_e11_elevator_safety_05_005_co_3831",
+      "name_source": "generated from id + slug",
+      "calculator_id": "CO-3831",
+      "slug": "e11-elevator_safety-05-005--co-3831",
+      "site_url": "https://www.supercalculator.top/calc/e11-elevator_safety-05-005--co-3831",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "s_beam": {
+            "type": "number",
+            "description": "s_beam (m)",
+            "default": 3
+          },
+          "s_beam_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "mm",
+              "ft"
+            ],
+            "default": "m"
+          },
+          "h_wall": {
+            "type": "number",
+            "description": "h_wall (m)",
+            "default": 0.24
+          },
+          "h_wall_unit": {
+            "type": "string",
+            "enum": [
+              "m",
+              "mm"
+            ],
+            "default": "m"
+          },
+          "a_plate": {
+            "type": "number",
+            "description": "a_plate (mm)",
+            "default": 300
+          },
+          "a_plate_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "m"
+            ],
+            "default": "mm"
+          },
+          "b_plate": {
+            "type": "number",
+            "description": "b_plate (mm)",
+            "default": 300
+          },
+          "b_plate_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "m"
+            ],
+            "default": "mm"
+          },
+          "t_plate": {
+            "type": "number",
+            "description": "t_plate (mm)",
+            "default": 10
+          },
+          "t_plate_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "m"
+            ],
+            "default": "mm"
+          },
+          "f_c": {
+            "type": "number",
+            "description": "f_c (MPa)",
+            "default": 1.5
+          },
+          "f_c_unit": {
+            "type": "string",
+            "enum": [
+              "MPa",
+              "kPa",
+              "Pa"
+            ],
+            "default": "MPa"
+          },
+          "N_load": {
+            "type": "number",
+            "description": "N_load (kN)",
+            "default": 50
+          },
+          "N_load_unit": {
+            "type": "string",
+            "enum": [
+              "kN",
+              "N",
+              "tf"
+            ],
+            "default": "kN"
+          },
+          "f_y": {
+            "type": "number",
+            "description": "f_y (MPa)",
+            "default": 210
+          },
+          "f_y_unit": {
+            "type": "string",
+            "enum": [
+              "MPa",
+              "kPa"
+            ],
+            "default": "MPa"
+          },
+          "d_anchor": {
+            "type": "number",
+            "description": "d_anchor (mm)",
+            "default": 12
+          },
+          "d_anchor_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "m"
+            ],
+            "default": "mm"
+          },
+          "n_anchor": {
+            "type": "number",
+            "description": "n_anchor (empty)",
+            "default": 4
+          },
+          "n_anchor_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "phi": {
+            "type": "number",
+            "description": "phi (empty)",
+            "default": 0.85
+          },
+          "phi_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "mu1": {
+            "type": "number",
+            "description": "mu1 (empty)",
+            "default": 1
+          },
+          "mu1_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "mu2": {
+            "type": "number",
+            "description": "mu2 (empty)",
+            "default": 1
+          },
+          "mu2_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          },
+          "beta_allow": {
+            "type": "number",
+            "description": "beta_allow (empty)",
+            "default": 24
+          },
+          "beta_allow_unit": {
+            "type": "string",
+            "enum": [
+              "empty"
+            ],
+            "default": "empty"
+          }
+        },
+        "required": [
+          "s_beam",
+          "h_wall",
+          "a_plate",
+          "b_plate",
+          "t_plate",
+          "f_c",
+          "N_load",
+          "f_y",
+          "d_anchor",
+          "n_anchor",
+          "phi",
+          "mu1",
+          "mu2",
+          "beta_allow"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "beta_actual": {
+            "type": "number",
+            "description": "beta_actual (—)"
+          },
+          "beta_limit": {
+            "type": "number",
+            "description": "beta_limit (—)"
+          },
+          "beta_ratio": {
+            "type": "number",
+            "description": "beta_ratio (—)"
+          },
+          "A_plate": {
+            "type": "number",
+            "description": "A_plate (mm²)"
+          },
+          "N_capacity": {
+            "type": "number",
+            "description": "N_capacity (kN)"
+          },
+          "N_ratio": {
+            "type": "number",
+            "description": "N_ratio (—)"
+          },
+          "A_s": {
+            "type": "number",
+            "description": "A_s (mm²)"
+          },
+          "N_anchor": {
+            "type": "number",
+            "description": "N_anchor (kN)"
+          },
+          "anchor_ratio": {
+            "type": "number",
+            "description": "anchor_ratio (—)"
+          },
+          "s_max": {
+            "type": "number",
+            "description": "s_max (m)"
+          },
+          "governing_ratio": {
+            "type": "number",
+            "description": "governing_ratio (—)"
+          }
+        }
+      },
+      "source": "src/e11-elevator_safety-05-005--co-3831.js"
+    },
+    {
+      "name": "calc_co_1254_co_04_015_co_1254",
+      "name_source": "generated from id + slug",
+      "calculator_id": "CO-1254",
+      "slug": "co-04-015--co-1254",
+      "site_url": "https://www.supercalculator.top/calc/co-04-015--co-1254",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "wall_thickness": {
+            "type": "number",
+            "description": "wall_thickness (mm)",
+            "default": 240
+          },
+          "wall_thickness_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "default": "mm"
+          },
+          "effective_height": {
+            "type": "number",
+            "description": "effective_height (mm)",
+            "default": 3000
+          },
+          "effective_height_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "default": "mm"
+          },
+          "wall_length": {
+            "type": "number",
+            "description": "wall_length (mm)",
+            "default": 4000
+          },
+          "wall_length_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in",
+              "ft"
+            ],
+            "default": "mm"
+          },
+          "eccentricity": {
+            "type": "number",
+            "description": "eccentricity (mm)",
+            "default": 0
+          },
+          "eccentricity_unit": {
+            "type": "string",
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in"
+            ],
+            "default": "mm"
+          },
+          "axial_force": {
+            "type": "number",
+            "description": "axial_force (kN)",
+            "default": 60
+          },
+          "axial_force_unit": {
+            "type": "string",
+            "enum": [
+              "kN",
+              "N",
+              "tf",
+              "lbf",
+              "kip"
+            ],
+            "default": "kN"
+          },
+          "masonry_strength": {
+            "type": "number",
+            "description": "masonry_strength (MPa)",
+            "default": 1.83
+          },
+          "masonry_strength_unit": {
+            "type": "string",
+            "enum": [
+              "MPa",
+              "N/mm2",
+              "kPa",
+              "psi",
+              "ksi"
+            ],
+            "default": "MPa"
+          },
+          "mortar_grade": {
+            "type": "string",
+            "description": "mortar_grade (empty)",
+            "enum": [
+              "M10",
+              "M7.5",
+              "M5",
+              "M2.5",
+              "M1",
+              "M0.4"
+            ],
+            "default": "M5"
+          },
+          "opening_ratio": {
+            "type": "number",
+            "description": "opening_ratio (empty)",
+            "default": 0
+          },
+          "allowable_ratio_beta": {
+            "type": "number",
+            "description": "allowable_ratio_beta (empty)",
+            "default": 26
+          }
+        },
+        "required": [
+          "wall_thickness",
+          "effective_height",
+          "wall_length",
+          "eccentricity",
+          "axial_force",
+          "masonry_strength",
+          "mortar_grade",
+          "opening_ratio",
+          "allowable_ratio_beta"
+        ]
+      },
+      "output_schema": {
+        "type": "object",
+        "properties": {
+          "axial_capacity_kN": {
+            "type": "number",
+            "description": "axial_capacity_kN (kN)"
+          },
+          "load_ratio": {
+            "type": "number",
+            "description": "load_ratio (empty)"
+          },
+          "slenderness_ratio": {
+            "type": "number",
+            "description": "slenderness_ratio (empty)"
+          },
+          "allowable_slenderness_ratio": {
+            "type": "number",
+            "description": "allowable_slenderness_ratio (empty)"
+          },
+          "slenderness_utilization": {
+            "type": "number",
+            "description": "slenderness_utilization (empty)"
+          },
+          "stability_coefficient": {
+            "type": "number",
+            "description": "stability_coefficient (empty)"
+          },
+          "stability_coefficient_0": {
+            "type": "number",
+            "description": "stability_coefficient_0 (empty)"
+          },
+          "area_mm2": {
+            "type": "number",
+            "description": "area_mm2 (mm²)"
+          },
+          "capacity_margin": {
+            "type": "number",
+            "description": "capacity_margin (empty)"
+          },
+          "mu1": {
+            "type": "number",
+            "description": "mu1 (empty)"
+          },
+          "mu2": {
+            "type": "number",
+            "description": "mu2 (empty)"
+          },
+          "eccentricity_ratio": {
+            "type": "number",
+            "description": "eccentricity_ratio (empty)"
+          },
+          "status_code": {
+            "type": "number",
+            "description": "status_code (empty)"
+          }
+        }
+      },
+      "source": "src/co-04-015--co-1254.js"
+    }
+  ]
+}

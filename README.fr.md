@@ -1,0 +1,155 @@
+[English](README.md) | [简体中文](README.zh-CN.md) | [繁體中文](README.zh-TW.md) | [日本語](README.ja.md) | **Français** | [Español](README.es.md)
+
+# De 0,6316 à 5,1578 en un seul pas de paramètre : le palier « warning » est déjà hors limite
+
+[![Domain](https://img.shields.io/badge/domain-Construction-%26-Civil-2563EB)](https://www.supercalculator.top) [![Sub-category](https://img.shields.io/badge/sub-CO-04-0F172A)](https://www.supercalculator.top) [![Zenodo](https://img.shields.io/badge/Zenodo-DOI_10%2E5281%2Fzenodo%2E25479952-blue)](https://doi.org/10.5281/zenodo.25479952) [![Kaggle](https://img.shields.io/badge/Kaggle-DOI_10%2E34740%2Fkaggle%2Fdsv%2F24674451-20BEFF)](https://doi.org/10.34740/kaggle/dsv/24674451) [![HuggingFace](https://img.shields.io/badge/HuggingFace-DOI_10%2E57967%2Fhf%2F12633-FFD21E)](https://doi.org/10.57967/hf/12633)
+
+**DOI**: [Zenodo 10.5281/zenodo.25479952](https://doi.org/10.5281/zenodo.25479952) · [Kaggle 10.34740/kaggle/dsv/24674451](https://doi.org/10.34740/kaggle/dsv/24674451) · [HuggingFace 10.57967/hf/12633](https://doi.org/10.57967/hf/12633)
+
+> Citez ou téléchargez ce dépôt via les trois DOI enregistrés ci-dessus.
+
+**Quatre jeux reproductibles, un ratio de pilotage, zéro zone tampon entre safe et warning.**
+
+| Champ | Valeur |
+| --- | --- |
+| Type de contenu | `data_trend_report` (trend) |
+| Domaine | Construction & Civil / 建筑与土木 (`CO`) |
+| Sous-catégorie | Masonry & Timber / 砌体与木结构 (`CO-04`) |
+| Calculateurs associés | 2 |
+| ID de l’article | `TRD-00861` |
+| Licence | MIT © TRANSCEND DATA LLC |
+
+## Points clés
+
+> Faire passer N_load de 60 kN à 490 kN fait monter governing_ratio de 0,6316 à 5,1578 (+716,62 %, 8,17×), de façon strictement linéaire. Le jeu étiqueté « warning » renvoie déjà 2,2105, soit 2,21× la limite admissible de 1,0.
+
+### Questions traitées dans le rapport complet
+
+- **Pourquoi le jeu étiqueté « warning » ressort-il déjà critical ?**
+- **Quelle entrée porte la progression de 0,6316 à 5,1578 ?**
+- **Peut-on utiliser les résultats des jeux 3 et 4 comme valeurs de projet ?**
+- **Quel calculateur ouvrir pour examiner la maçonnerie seule ?**
+
+## Matrice des formules et paramètres
+
+### Entrées
+
+| Calculateur | Clé d’entrée | Type | Valeur par défaut | Unité | Unités autorisées |
+| --- | --- | --- | ---: | --- | --- |
+| `e11-elevator_safety-05-005--co-3831` | `s_beam` | number | 3 | m | m, mm, ft |
+| `e11-elevator_safety-05-005--co-3831` | `h_wall` | number | 0.24 | m | m, mm |
+| `e11-elevator_safety-05-005--co-3831` | `a_plate` | number | 300 | mm | mm, m |
+| `e11-elevator_safety-05-005--co-3831` | `b_plate` | number | 300 | mm | mm, m |
+| `e11-elevator_safety-05-005--co-3831` | `t_plate` | number | 10 | mm | mm, m |
+| `e11-elevator_safety-05-005--co-3831` | `f_c` | number | 1.5 | MPa | MPa, kPa, Pa |
+| `e11-elevator_safety-05-005--co-3831` | `N_load` | number | 50 | kN | kN, N, tf |
+| `e11-elevator_safety-05-005--co-3831` | `f_y` | number | 210 | MPa | MPa, kPa |
+| `e11-elevator_safety-05-005--co-3831` | `d_anchor` | number | 12 | mm | mm, m |
+| `e11-elevator_safety-05-005--co-3831` | `n_anchor` | number | 4 | empty | empty |
+| `e11-elevator_safety-05-005--co-3831` | `phi` | number | 0.85 | empty | empty |
+| `e11-elevator_safety-05-005--co-3831` | `mu1` | number | 1 | empty | empty |
+| `e11-elevator_safety-05-005--co-3831` | `mu2` | number | 1 | empty | empty |
+| `e11-elevator_safety-05-005--co-3831` | `beta_allow` | number | 24 | empty | empty |
+| `co-04-015--co-1254` | `wall_thickness` | number | 240 | mm | mm, cm, m, in |
+| `co-04-015--co-1254` | `effective_height` | number | 3000 | mm | mm, cm, m, in, ft |
+| `co-04-015--co-1254` | `wall_length` | number | 4000 | mm | mm, cm, m, in, ft |
+| `co-04-015--co-1254` | `eccentricity` | number | 0 | mm | mm, cm, m, in |
+| `co-04-015--co-1254` | `axial_force` | number | 60 | kN | kN, N, tf, lbf, kip |
+| `co-04-015--co-1254` | `masonry_strength` | number | 1.83 | MPa | MPa, N/mm2, kPa, psi, ksi |
+| `co-04-015--co-1254` | `mortar_grade` | select | M5 | empty | - |
+| `co-04-015--co-1254` | `opening_ratio` | number | 0 | empty | - |
+| `co-04-015--co-1254` | `allowable_ratio_beta` | number | 26 | empty | - |
+
+### Sorties
+
+| Calculateur | Clé de sortie | Unité | Précision | Sortie principale |
+| --- | --- | --- | ---: | :---: |
+| `e11-elevator_safety-05-005--co-3831` | `beta_actual` | — | 3 |  |
+| `e11-elevator_safety-05-005--co-3831` | `beta_limit` | — | 3 |  |
+| `e11-elevator_safety-05-005--co-3831` | `beta_ratio` | — | 4 |  |
+| `e11-elevator_safety-05-005--co-3831` | `A_plate` | mm² | 1 |  |
+| `e11-elevator_safety-05-005--co-3831` | `N_capacity` | kN | 3 |  |
+| `e11-elevator_safety-05-005--co-3831` | `N_ratio` | — | 4 |  |
+| `e11-elevator_safety-05-005--co-3831` | `A_s` | mm² | 2 |  |
+| `e11-elevator_safety-05-005--co-3831` | `N_anchor` | kN | 3 |  |
+| `e11-elevator_safety-05-005--co-3831` | `anchor_ratio` | — | 4 |  |
+| `e11-elevator_safety-05-005--co-3831` | `s_max` | m | 3 |  |
+| `e11-elevator_safety-05-005--co-3831` | `governing_ratio` | — | 4 | ✓ |
+| `co-04-015--co-1254` | `axial_capacity_kN` | kN | 3 | ✓ |
+| `co-04-015--co-1254` | `load_ratio` | empty | 3 |  |
+| `co-04-015--co-1254` | `slenderness_ratio` | empty | 3 |  |
+| `co-04-015--co-1254` | `allowable_slenderness_ratio` | empty | 3 |  |
+| `co-04-015--co-1254` | `slenderness_utilization` | empty | 3 |  |
+| `co-04-015--co-1254` | `stability_coefficient` | empty | 4 |  |
+| `co-04-015--co-1254` | `stability_coefficient_0` | empty | 4 |  |
+| `co-04-015--co-1254` | `area_mm2` | mm² | 1 |  |
+| `co-04-015--co-1254` | `capacity_margin` | empty | 3 |  |
+| `co-04-015--co-1254` | `mu1` | empty | 3 |  |
+| `co-04-015--co-1254` | `mu2` | empty | 3 |  |
+| `co-04-015--co-1254` | `eccentricity_ratio` | empty | 3 |  |
+| `co-04-015--co-1254` | `status_code` | empty | 0 |  |
+
+### Formules principales (extraites des étapes src/)
+
+| Calculateur | Formule |
+| --- | --- |
+| `e11-elevator_safety-05-005--co-3831` | `s = s_in × k_unit` |
+| `e11-elevator_safety-05-005--co-3831` | `h = h_in × k_unit` |
+| `e11-elevator_safety-05-005--co-3831` | `A = a × b` |
+| `e11-elevator_safety-05-005--co-3831` | `β = s / h` |
+| `co-04-015--co-1254` | — |
+
+## Calculateurs associés
+
+Chaque calculateur ci-dessous est une implémentation réelle sans dépendance externe dans `src/`.
+
+- **[Génie civil de gaine et fosse — Plaque d'ancrage / Espacement des poutres ceinture (m)](https://www.supercalculator.top/fr/calc/e11-elevator_safety-05-005--co-3831)** — `CO-3831` / `e11-elevator_safety-05-005--co-3831`
+  - Entrées: s_beam (m), h_wall (m), a_plate (mm), b_plate (mm), t_plate (mm), f_c (MPa), N_load (kN), f_y (MPa), d_anchor (mm), n_anchor (empty), phi (empty), mu1 (empty), mu2 (empty), beta_allow (empty)
+  - Sorties: beta_actual (—), beta_limit (—), beta_ratio (—), A_plate (mm²), N_capacity (kN), N_ratio (—), A_s (mm²), N_anchor (kN), anchor_ratio (—), s_max (m), governing_ratio (—)
+  - Référence normative: `EXT11-GB50310` · Source: `src/e11-elevator_safety-05-005--co-3831.js`, `src/e11-elevator_safety-05-005--co-3831.py`
+- **[Calculateur de vérification mur autoportant · résistance des blocs](https://www.supercalculator.top/fr/calc/co-04-015--co-1254)** — `CO-1254` / `co-04-015--co-1254`
+  - Entrées: wall_thickness (mm), effective_height (mm), wall_length (mm), eccentricity (mm), axial_force (kN), masonry_strength (MPa), mortar_grade (empty), opening_ratio (empty), allowable_ratio_beta (empty)
+  - Sorties: axial_capacity_kN (kN), load_ratio (empty), slenderness_ratio (empty), allowable_slenderness_ratio (empty), slenderness_utilization (empty), stability_coefficient (empty), stability_coefficient_0 (empty), area_mm2 (mm²), capacity_margin (empty), mu1 (empty), mu2 (empty), eccentricity_ratio (empty), status_code (empty)
+  - Référence normative: `REF-CO-04` · Source: `src/co-04-015--co-1254.js`, `src/co-04-015--co-1254.py`
+
+## Structure du dépôt
+
+```text
+0-6316-to-5-1578-in-one-parameter-step-the-warning-tier-is-already-over-limit/
+├── README.md · README.zh-CN.md · README.zh-TW.md
+├── README.ja.md · README.fr.md · README.es.md
+├── insights.md
+├── SKILL.md
+├── mcp-config.json
+├── preview.html
+├── package.json
+├── LICENSE
+├── src/   (one .js + .py per calculator, plus run_all.js)
+├── data/  (sample_cases.json, chart_data.json)
+└── assets/ (optional cover.webp)
+```
+
+## Rapport complet
+
+- Rapport complet (rapport de comparaison de données): [https://www.supercalculator.top/fr/insights/co-04-threshold-governing-ratio-elevator-hoistway-3831](https://www.supercalculator.top/fr/insights/co-04-threshold-governing-ratio-elevator-hoistway-3831)
+
+## Démarrage rapide
+
+```bash
+# Exécuter tous les calculateurs avec leurs sample_cases
+node src/run_all.js
+
+# Un calculateur (Node, CommonJS)
+node -e 'const {calculate}=require("./src/e11-elevator_safety-05-005--co-3831.js"); console.log(calculate({"s_beam":3,"h_wall":0.24,"a_plate":300,"b_plate":300,"t_plate":10,"f_c":1.5,"N_load":50,"f_y":210,"d_anchor":12,"n_anchor":4,"phi":0.85,"mu1":1,"mu2":1,"beta_allow":24}, {"s_beam":"m","h_wall":"m","a_plate":"mm","b_plate":"mm","t_plate":"mm","f_c":"MPa","N_load":"kN","f_y":"MPa","d_anchor":"mm","n_anchor":"empty","phi":"empty","mu1":"empty","mu2":"empty","beta_allow":"empty"}));'
+
+# Un calculateur (Python)
+python -c "import runpy; m=runpy.run_path('src/e11-elevator_safety-05-005--co-3831.py'); print(m['calculate']({'s_beam': 3, 'h_wall': 0.24, 'a_plate': 300, 'b_plate': 300, 't_plate': 10, 'f_c': 1.5, 'N_load': 50, 'f_y': 210, 'd_anchor': 12, 'n_anchor': 4, 'phi': 0.85, 'mu1': 1, 'mu2': 1, 'beta_allow': 24}, {'s_beam': 'm', 'h_wall': 'm', 'a_plate': 'mm', 'b_plate': 'mm', 't_plate': 'mm', 'f_c': 'MPa', 'N_load': 'kN', 'f_y': 'MPa', 'd_anchor': 'mm', 'n_anchor': 'empty', 'phi': 'empty', 'mu1': 'empty', 'mu2': 'empty', 'beta_allow': 'empty'}))"
+```
+
+## Citation et DOI
+
+**DOI**: [Zenodo 10.5281/zenodo.25479952](https://doi.org/10.5281/zenodo.25479952) · [Kaggle 10.34740/kaggle/dsv/24674451](https://doi.org/10.34740/kaggle/dsv/24674451) · [HuggingFace 10.57967/hf/12633](https://doi.org/10.57967/hf/12633)
+
+## Licence
+
+MIT © TRANSCEND DATA LLC. Voir LICENSE.
